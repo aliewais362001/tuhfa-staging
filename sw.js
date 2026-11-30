@@ -1,8 +1,8 @@
-const C='tuhfa-v96-stg';
+const C='tuhfa-v97-stg';
 const FILES=['/tuhfa-staging/','/tuhfa-staging/index.html','/tuhfa-staging/tashkeel.html','/tuhfa-staging/manifest.webmanifest','/tuhfa-staging/3-kids-192.png','/tuhfa-staging/4-kids-512.png','/tuhfa-staging/audio/1-sheikh.m4a','/tuhfa-staging/2-tuhfa_guide_v8.mp4'].concat(Array.from({length:61},(_,i)=>'/tuhfa-staging/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tuhfa-v95').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tuhfa-v96').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const rq=e.request;if(rq.method!=='GET')return;const u=new URL(rq.url);if(!OK(u))return;
   if(u.pathname.indexOf('/antar/')===0||u.pathname.indexOf('/jazariyya/jsh/')===0||u.pathname==='/jazariyya/1-ghamdi.mp3'){e.respondWith((async()=>{
