@@ -1,12 +1,12 @@
 {
-  "id": "/jazariyya/",
+  "id": "/tuhfa-staging/jazariyya/",
   "name": "تسميع المقدمة الجزرية",
   "short_name": "الجزرية",
   "description": "تسميع متن المقدمة الجزرية: الأبيات مخفية وتظهر الكلمات وأنت تسمّع.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/jazariyya/?source=pwa",
-  "scope": "/jazariyya/",
+  "start_url": "/tuhfa-staging/jazariyya/?source=pwa",
+  "scope": "/tuhfa-staging/jazariyya/",
   "display": "standalone",
   "display_override": [
     "standalone"
@@ -19,25 +19,25 @@
   ],
   "icons": [
     {
-      "src": "/3-kids-192.png",
+      "src": "/tuhfa-staging/3-kids-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/4-kids-512.png",
+      "src": "/tuhfa-staging/4-kids-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/3-kids-192.png",
+      "src": "/tuhfa-staging/3-kids-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/4-kids-512.png",
+      "src": "/tuhfa-staging/4-kids-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
