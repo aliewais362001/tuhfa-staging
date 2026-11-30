@@ -202,7 +202,7 @@ body.blank .w.nw{color:#00a9c9!important}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ فارس عنتر.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button></div><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٢ · ٣٠/١١ · ٤:٥٠ م</div></div>
+</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button></div><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٤ · ٣٠/١١ · ٥:١٥ م</div></div>
 <div id="appt"><div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -249,12 +249,14 @@ const TV=[["يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ", 
 const WORDS=[],VS=[];
 VERSES.forEach((v,vi)=>{VS.push(WORDS.length);if(HEADS[vi])HEADS[vi].split(' ').forEach(tx=>{const k=norm(tx);WORDS.push({t:tx,k,f:fold(k),v:vi,h:2})});v.forEach((h,hi)=>h.split(' ').forEach((t,ti)=>{const k=norm(t);let dd=t;try{const x=TV[vi][hi].split(' ')[ti];if(x&&norm(x).replace(/ /g,'').length>0)dd=x}catch(e){}WORDS.push({t,k,f:fold(k),v:vi,h:hi,d:dd})}))});
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function sameX(h,w){return same(h,w)&&(w.k.length>2||h===w.k)}
 function same(h,w){ // h heard norm, w word obj
   if(h===w.k)return true;
   const hf=fold(h),wf=w.f,L=Math.min(hf.length,wf.length);
   if(hf===wf)return true;
   const se=x=>x.length>3?x.replace(/[اه]$/,''):x;
   if(se(hf)===se(wf))return true;
+  if(L===2&&Math.max(hf.length,wf.length)<=3&&hf[0]===wf[0]&&lev(hf,wf)<=1)return true;
   if(L<3)return false;
   {const sk=x=>x.replace(/ا/g,'');const a1=sk(hf),b1=sk(wf);if(a1.length>=3&&a1===b1)return true;if(a1.length>=4&&b1.length>=4&&lev(a1,b1)<=1)return true}
   if(h.length>=4&&/^[وفبل]/.test(h)&&h.slice(1)===w.k)return true;
@@ -310,7 +312,7 @@ function apply(base,tokens,partial,nSoft,final){
         if(nh)cnt++;
       }
       if(hit<0&&partial&&pi===parts.length-1&&part.length>=4&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
-      if(hit<0&&nx&&part.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&same(part,WORDS[j])&&same(nx,WORDS[j+1])){hit=j;conf=true;break}}}
+      if(hit<0&&nx&&part.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&sameX(part,WORDS[j])&&sameX(nx,WORDS[j+1])){hit=j;conf=true;break}}}
       if(hit<0){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0<LIM&&loose(part,WORDS[k0]))hit=k0}
       const nxw=j=>{let n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;return n2};
       if(hit<0&&!frs&&nx&&nx.length>=3&&part.length>=2&&st.ptr<LIM){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;const n2=k0<LIM?nxw(k0):LIM;if(k0<LIM&&n2<LIM&&!st.rev[k0]&&same(nx,WORDS[n2])){hit=k0;conf=true}}
@@ -328,7 +330,7 @@ function apply(base,tokens,partial,nSoft,final){
       const isVS=j=>{const v=WORDS[j].v;let k=VS[v];while(k<LIM&&WORDS[k].h===2)k++;return k===j};let aC=0;const far=j=>!frs&&st.ptr>0&&WORDS[j].v<WORDS[Math.min(st.ptr,LIM-1)].v-3;const anchorAt=()=>{ // best place in the range where the next heard words match the poem in a row
         let best=-1,bc=0,bd=1e9;
         for(let j=lo0;j<LIM;j++){if(WORDS[j].h===2)continue;if(frs&&!isVS(j))continue;let c=0,wi=j,sl=0,ex=true;
-          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(same(parts[q].p,WORDS[wi])){if(parts[q].p!==WORDS[wi].k)ex=false;c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
+          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(sameX(parts[q].p,WORDS[wi])){if(parts[q].p!==WORDS[wi].k)ex=false;c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
           if(!(c>=3||(c===2&&sl>=(frs?7:10)&&(!frs||ex))))continue;
           const d=j>=st.ptr?j-st.ptr:st.ptr-j+50;
           if(c>bc||(c===bc&&d<bd)){bc=c;bd=d;best=j}}
@@ -340,14 +342,14 @@ function apply(base,tokens,partial,nSoft,final){
         if(b>=0){const cvv=WORDS[Math.min(st.ptr,LIM-1)].v,bv=WORDS[b].v;if(Math.abs(bv-cvv)>1){if(aC<3)b=-1}}
         if(b>=0&&b<st.ptr&&far(b))b=-1;
         if(b>=0&&Math.abs(b-st.ptr)>LOOK+4){hit=b;anchor=true;
-          if(b<st.ptr){for(let k=b;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;jumped=true}}}
+          if(b<st.ptr){st.rw=true;jumped=true}}}
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
         for(let j=1;j<LIM;j++)if(j<=st.ptr&&!far(j)&&j>=(VS[startV-1]||0)&&(st.rev[j]||st.mis[j]||j<st.ptr)&&same(part,WORDS[j])&&same(prev,WORDS[j-1])&&hist.length>=2&&j>=2&&same(hist[hist.length-2],WORDS[j-2])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
         if(best>=0){hit=best;jumped=true;const old=st.ptr;let low=best;const mm=[];
           for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m])){mm.push(best-m);low=Math.min(low,best-m)}}
-          if(best<old-2&&(prev.length+part.length)>=6){for(let k=low;k<old;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true}
+          if(best<old-2&&(prev.length+part.length)>=6){st.rw=true}
           mm.forEach(k=>reveal(st,k))}
       }
       if(hit<0&&part.length>=3&&st.ptr>0&&st.ptr<=LIM){
@@ -355,7 +357,7 @@ function apply(base,tokens,partial,nSoft,final){
         const cand=[];for(let vv=pv;vv>=Math.max(0,startV-1);vv--)cand.push(vv);
         for(const vv of cand){let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
           const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
-          if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
+          if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(WORDS[hit].h!==2)prog=true;
@@ -370,7 +372,7 @@ function apply(base,tokens,partial,nSoft,final){
         if(anchor){let q=pi-1,wi=hit-1;while(q>=0&&wi>=lo0){if(WORDS[wi].h===2){wi--;continue}if(same(parts[q].p,WORDS[wi])){reveal(st,wi);q--;wi--}else break}}
         if(join)skipNext=true;
         for(let k=0;k<span;k++)reveal(st,hit+k);
-        st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;hits++;
+        if((jumped||anchor)&&WORDS[hit].h!==2){for(let k=st.ptr;k<hit;k++)if(!st.rev[k]&&WORDS[k].h!==2){st.rev[k]=1;st.mis[k]=0}}st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;hits++;
       }else{pend=part;unm++}
       hist.push(part);
   }
@@ -458,7 +460,7 @@ function followScroll(lastW){
     const nt=Math.max(0,Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd-120)*0.35)));
     if(Math.abs(nt-scrollY)>2)smoothTo(nt,1100)}
 }
-function commit(){const t=text;text='';live=[];if(t){rawLog.push('(مؤقت) '+t);if(rawLog.length>40)rawLog.shift();LOGH=true;base=apply(base,t.split(/\s+/));LOGH=false;if(base.rw)hw=null}else base=copy(st)}
+function commit(){const t=text;text='';live=[];if(t){rawLog.push('(مؤقت) '+t);if(rawLog.length>40)rawLog.shift();LOGH=true;base=apply(base,t.split(/\s+/));LOGH=false;if(base.rw)hw=null;try{stallChk(t)}catch(x){}}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
 function killRec(){if(rec){const o=rec;rec=null;o.onresult=o.onend=o.onerror=o.onstart=o.onaudiostart=o.onspeechstart=null;try{o.abort()}catch(e){}}}
 setInterval(()=>{if(listening&&want&&Date.now()-lastAct>60000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
@@ -466,7 +468,7 @@ var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
- if(stN>=4&&now-stT>=8000&&base.ptr<WORDS.length&&WORDS[base.ptr].h!==2){var k=base.ptr;base.mis[k]=1;base.rev[k]=0;base.ptr=k+1;dg('stall-skip');stSig=base.ptr+':'+(base.hn||0)+':'+rv;stT=now;stN=0}}
+ if(stN>=4&&now-stT>=8000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){if(j>base.ptr){for(var k2=base.ptr;k2<j;k2++)if(!base.rev[k2]&&WORDS[k2].h!==2)base.mis[k2]=1}base.ptr=j;base.hn=0;jumped=true;break}}}if(!jumped){var k=base.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(k<LIM){base.mis[k]=1;base.rev[k]=0;base.ptr=k+1;base.hn=0}}dg('stall-skip');stSig='';stT=now;stN=0}}
 var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
@@ -1157,7 +1159,7 @@ var dk=$('dk');if(!dk)return;
 dk.onclick=function(e){e.stopPropagation();if($('thm'))close();else open(dk)};
 var s=null;try{s=localStorage.getItem(P+'_theme')}catch(e){}
 if(s&&document.documentElement.classList.contains('dark')&&(s==='black'||s==='warm'))apply(s,false);
-})();
+})();;R.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button.w'):null;if(!b)return;var i=+b.dataset.i;if(!listening||i!==base.ptr)return;base.hn=0;base.mis[i]=0;base.rev[i]=1;base.ptr=i+1;toast('تم تخطي الكلمة');render()});
 })();</script><script>(function(){var R=document.getElementById("appj");
 
 const VERSES=[["يقول راجي عفو رب سامع", "محمد بن الجزري الشافعي"], ["الحمد لله وصلى الله", "على نبيه ومصطفاه"], ["محمد وآله وصحبه", "ومقرئ القرآن مع محبه"], ["وبعد إن هذه مقدمة", "فيما على قارئه أن يعلمه"], ["إذ واجب عليهم محتم", "قبل الشروع أولا أن يعلموا"], ["مخارج الحروف والصفات", "ليلفظوا بأفصح اللغات"], ["محرري التجويد والمواقف", "وما الذي رسم في المصاحف"], ["من كل مقطوع وموصول بها", "وتاء أنثى لم تكن تكتب بها"], ["مخارج الحروف سبعة عشر", "على الذي يختاره من اختبر"], ["للجوف ألف وأختاها وهي", "حروف مد للهواء تنتهي"], ["ثم لأقصى الحلق همز هاء", "ومن وسطه فعين حاء"], ["أدناه غين خاؤها والقاف", "أقصى اللسان فوق ثم الكاف"], ["أسفل والوسط فجيم الشين يا", "والضاد من حافته إذ وليا"], ["الأضراس من أيسر أو يمناها", "واللام أدناها لمنتهاها"], ["والنون من طرفه تحت اجعلوا", "والراء يدانيه لظهر أدخل"], ["والطاء والدال وتا منه ومن", "عليا الثنايا والصفير مستكن"], ["منه ومن فوق الثنايا السفلى", "والظاء والذال وثا للعليا"], ["من طرفيهما ومن بطن الشفه", "فالفا مع اطراف الثنايا المشرفه"], ["للشفتين الواو باء ميم", "وغنة مخرجها الخيشوم"], ["صفاتها جهر ورخو مستفل", "منفتح مصمتة والضد قل"], ["مهموسها فحثه شخص سكت", "شديدها لفظ أجد قط بكت"], ["وبين رخو والشديد لن عمر", "وسبع علو خص ضغط قظ حصر"], ["وصاد ضاد طاء ظاء مطبقة", "وفر من لب الحروف المذلقة"], ["صفيرها صاد وزاي سين", "قلقلة قطب جد واللين"], ["واو وياء سكنا وانفتحا", "قبلهما والانحراف صححا"], ["في اللام والرا وبتكرير جعل", "وللتفشي الشين ضادا استطل"], ["والأخذ بالتجويد حتم لازم", "من لم يصحح القران آثم"], ["لأنه به الإله أنزلا", "وهكذا منه إلينا وصلا"], ["وهو أيضا حلية التلاوة", "وزينة الأداء والقراءة"], ["وهو إعطاء الحروف حقها", "من كل صفة ومستحقها"], ["ورد كل واحد لأصله", "واللفظ في نظيره كمثله"], ["مكملا من غير ما تكلف", "باللطف في النطق بلا تعسف"], ["وليس بينه وبين تركه", "إلا رياضة امرئ بفكه"], ["فرققن مستفلا من أحرف", "وحاذرن تفخيم لفظ الألف"], ["وهمز الحمد أعوذ اهدنا", "الله ثم لام لله لنا"], ["وليتلطف وعلى الله ولا الض", "والميم من مخمصة ومن مرض"], ["وباء برق باطل بهم بذي", "واحرص على الشدة والجهر الذي"], ["فيها وفي الجيم كحب الصبر", "ربوة اجتثت وحج الفجر"], ["وبينن مقلقلا إن سكنا", "وإن يكن في الوقف كان أبينا"], ["وحاء حصحص أحطت الحق", "وسين مستقيم يسطو يسقو"], ["ورقق الراء إذا ما كسرت", "كذاك بعد الكسر حيث سكنت"], ["إن لم تكن من قبل حرف استعلا", "أو كانت الكسرة ليست أصلا"], ["والخلف في فرق لكسر يوجد", "وأخف تكريرا إذا تشدد"], ["وفخم اللام من اسم الله", "عن فتح أو ضم كعبد الله"], ["وحرف الاستعلاء فخم واخصصا", "الاطباق أقوى نحو قال والعصا"], ["وبين الإطباق من أحطت مع", "بسطت والخلف بنخلقكم وقع"], ["واحرص على السكون في جعلنا", "أنعمت والمغضوب مع ضللنا"], ["وخلص انفتاح محذورا عسى", "خوف اشتباهه بمحظورا عصى"], ["وراع شدة بكاف وبتا", "كشرككم وتتوفى فتنتا"], ["وأولي مثل وجنس إن سكن", "أدغم كقل رب وبل لا وأبن"], ["في يوم مع قالوا وهم وقل نعم", "سبحه لا تزغ قلوب فالتقم"], ["والضاد باستطالة ومخرج", "ميز من الظاء وكلها تجي"], ["في الظعن ظل الظهر عظم الحفظ", "أيقظ وأنظر عظم ظهر اللفظ"], ["ظاهر لظى شواظ كظم ظلما", "اغلظ ظلام ظفر انتظر ظما"], ["أظفر ظنا كيف جا وعظ سوى", "عضين ظل النحل زخرف سوا"], ["وظلت ظلتم وبروم ظلوا", "كالحجر ظلت شعرا نظل"], ["يظللن محظورا مع المحتظر", "وكنت فظا وجميع النظر"], ["إلا بويل هل وأولى ناضرة", "والغيظ لا الرعد وهود قاصرة"], ["والحظ لا الحض على الطعام", "وفي ظنين الخلاف سامي"], ["وإن تلاقيا البيان لازم", "أنقض ظهرك يعض الظالم"], ["واضطر مع وعظت مع أفضتم", "وصف ها جباههم عليهم"], ["وأظهر الغنة من نون ومن", "ميم إذا ما شددا وأخفين"], ["الميم إن تسكن بغنة لدى", "باء على المختار من أهل الأدا"], ["وأظهرنها عند باقي الأحرف", "واحذر لدى واو وفاء أن تختفي"], ["وحكم تنوين ونون يلفى", "إظهار ادغام وقلب إخفا"], ["فعند حرف الحلق أظهر وادغم", "في اللام والرا لا بغنة لزم"], ["وأدغمن بغنة في يومن", "إلا بكلمة كدنيا عنونوا"], ["والقلب عند البا بغنة كذا", "الاخفا لدى باقي الحروف أخذا"], ["والمد لازم وواجب أتى", "وجائز وهو وقصر ثبتا"], ["فلازم إن جاء بعد حرف مد", "ساكن حالين وبالطول يمد"], ["وواجب إن جاء قبل همزة", "متصلا إن جمعا بكلمة"], ["وجائز إذا أتى منفصلا", "أو عرض السكون وقفا مسجلا"], ["وبعد تجويدك للحروف", "لابد من معرفة الوقوف"], ["والابتداء وهي تقسم إذا", "ثلاثة تام وكاف وحسن"], ["وهي لما تم فإن لم يوجد", "تعلق أو كان معنى فابتدي"], ["فالتام فالكافي ولفظا فامنعن", "إلا رؤوس الآي جوز فالحسن"], ["وغير ما تم قبيح وله", "يوقف مضطرا ويبدا قبله"], ["وليس في القرآن من وقف يجب", "ولا حرام غير ما له سبب"], ["واعرف لمقطوع وموصول وتا", "في المصحف الإمام فيما قد أتى"], ["فاقطع بعشر كلمات أن لا", "مع ملجأ ولا إله إلا"], ["وتعبدوا ياسين ثاني هود لا", "يشركن تشرك يدخلن تعلوا على"], ["أن لا يقولوا لا أقول إن ما", "بالرعد والمفتوح صل وعن ما"], ["نهوا اقطعوا من ما بروم والنسا", "خلف المنافقين أم من أسسا"], ["فصلت النسا وذبح حيث ما", "وأن لم المفتوح كسر إن ما"], ["الأنعام والمفتوح يدعون معا", "وخلف الأنفال ونحل وقعا"], ["وكل ما سألتموه واختلف", "ردوا كذا قل بئسما والوصل صف"], ["خلفتموني واشتروا في ما اقطعا", "أوحي أفضتم اشتهت يبلو معا"], ["ثاني فعلن وقعت روم كلا", "تنزيل شعرا وغيرها صلا"], ["فأينما كالنحل صل ومختلف", "في الشعرا الأحزاب والنسا وصف"], ["وصل فإن لم هود أن لن نجعلا", "نجمع كيلا تحزنوا تأسوا على"], ["حج عليك حرج وقطعهم", "عن من يشاء من تولى يوم هم"], ["ومال هذا والذين هؤلا", "تحين في الإمام صل ووهلا"], ["ووزنوهم وكالوهم صل", "كذا من ال ويا وها لا تفصل"], ["ورحمت الزخرف بالتا زبره", "الأعراف روم هود كاف البقرة"], ["نعمتها ثلاث نحل إبرهم", "معا أخيرات عقود الثان هم"], ["لقمان ثم فاطر كالطور", "عمران لعنت بها والنور"], ["وامرأت يوسف عمران القصص", "تحريم معصيت بقد سمع يخص"], ["شجرت الدخان سنت فاطر", "كلا والأنفال وأخرى غافر"], ["قرت عين جنت في وقعت", "فطرت بقيت وابنت وكلمت"], ["أوسط الأعراف وكل ما اختلف", "جمعا وفردا فيه بالتاء عرف"], ["وابدأ بهمز الوصل من فعل بضم", "إن كان ثالث من الفعل يضم"], ["واكسره حال الكسر والفتح وفي", "الأسماء غير اللام كسرها وفي"], ["ابن مع ابنة امرئ واثنين", "وامرأة واسم مع اثنتين"], ["وحاذر الوقف بكل الحركة", "إلا إذا رمت فبعض الحركة"], ["إلا بفتح أو بنصب وأشم", "إشارة بالضم في رفع وضم"], ["وقد تقضى نظمي المقدمة", "مني لقارئ القرآن تقدمة"], ["أبياتها قاف وزاي في العدد", "من يحسن التجويد يظفر بالرشد والحمد لله لها ختام ثم الصلاة بعد والسلام على النبي المصطفى وآله وصحبه وتابع منواله"]];
@@ -1174,12 +1176,14 @@ const TV=[["يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ",
 const WORDS=[],VS=[];
 VERSES.forEach((v,vi)=>{VS.push(WORDS.length);if(HEADS[vi])HEADS[vi].split(' ').forEach(tx=>{const k=norm(tx);WORDS.push({t:tx,k,f:fold(k),v:vi,h:2})});v.forEach((h,hi)=>h.split(' ').forEach((t,ti)=>{const k=norm(t);let dd=t;try{const x=TV[vi][hi].split(' ')[ti];if(x&&norm(x).replace(/ /g,'').length>0)dd=x}catch(e){}WORDS.push({t,k,f:fold(k),v:vi,h:hi,d:dd})}))});
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function sameX(h,w){return same(h,w)&&(w.k.length>2||h===w.k)}
 function same(h,w){ // h heard norm, w word obj
   if(h===w.k)return true;
   const hf=fold(h),wf=w.f,L=Math.min(hf.length,wf.length);
   if(hf===wf)return true;
   const se=x=>x.length>3?x.replace(/[اه]$/,''):x;
   if(se(hf)===se(wf))return true;
+  if(L===2&&Math.max(hf.length,wf.length)<=3&&hf[0]===wf[0]&&lev(hf,wf)<=1)return true;
   if(L<3)return false;
   {const sk=x=>x.replace(/ا/g,'');const a1=sk(hf),b1=sk(wf);if(a1.length>=3&&a1===b1)return true;if(a1.length>=4&&b1.length>=4&&lev(a1,b1)<=1)return true}
   if(h.length>=4&&/^[وفبل]/.test(h)&&h.slice(1)===w.k)return true;
@@ -1235,7 +1239,7 @@ function apply(base,tokens,partial,nSoft,final){
         if(nh)cnt++;
       }
       if(hit<0&&partial&&pi===parts.length-1&&part.length>=4&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
-      if(hit<0&&nx&&part.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&same(part,WORDS[j])&&same(nx,WORDS[j+1])){hit=j;conf=true;break}}}
+      if(hit<0&&nx&&part.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&sameX(part,WORDS[j])&&sameX(nx,WORDS[j+1])){hit=j;conf=true;break}}}
       if(hit<0){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0<LIM&&loose(part,WORDS[k0]))hit=k0}
       const nxw=j=>{let n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;return n2};
       if(hit<0&&!frs&&nx&&nx.length>=3&&part.length>=2&&st.ptr<LIM){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;const n2=k0<LIM?nxw(k0):LIM;if(k0<LIM&&n2<LIM&&!st.rev[k0]&&same(nx,WORDS[n2])){hit=k0;conf=true}}
@@ -1253,7 +1257,7 @@ function apply(base,tokens,partial,nSoft,final){
       const isVS=j=>{const v=WORDS[j].v;let k=VS[v];while(k<LIM&&WORDS[k].h===2)k++;return k===j};let aC=0;const far=j=>!frs&&st.ptr>0&&WORDS[j].v<WORDS[Math.min(st.ptr,LIM-1)].v-3;const anchorAt=()=>{ // best place in the range where the next heard words match the poem in a row
         let best=-1,bc=0,bd=1e9;
         for(let j=lo0;j<LIM;j++){if(WORDS[j].h===2)continue;if(frs&&!isVS(j))continue;let c=0,wi=j,sl=0,ex=true;
-          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(same(parts[q].p,WORDS[wi])){if(parts[q].p!==WORDS[wi].k)ex=false;c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
+          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(sameX(parts[q].p,WORDS[wi])){if(parts[q].p!==WORDS[wi].k)ex=false;c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
           if(!(c>=3||(c===2&&sl>=(frs?7:10)&&(!frs||ex))))continue;
           const d=j>=st.ptr?j-st.ptr:st.ptr-j+50;
           if(c>bc||(c===bc&&d<bd)){bc=c;bd=d;best=j}}
@@ -1265,14 +1269,14 @@ function apply(base,tokens,partial,nSoft,final){
         if(b>=0){const cvv=WORDS[Math.min(st.ptr,LIM-1)].v,bv=WORDS[b].v;if(Math.abs(bv-cvv)>1){if(aC<3)b=-1}}
         if(b>=0&&b<st.ptr&&far(b))b=-1;
         if(b>=0&&Math.abs(b-st.ptr)>LOOK+4){hit=b;anchor=true;
-          if(b<st.ptr){for(let k=b;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;jumped=true}}}
+          if(b<st.ptr){st.rw=true;jumped=true}}}
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
         for(let j=1;j<LIM;j++)if(j<=st.ptr&&!far(j)&&j>=(VS[startV-1]||0)&&(st.rev[j]||st.mis[j]||j<st.ptr)&&same(part,WORDS[j])&&same(prev,WORDS[j-1])&&hist.length>=2&&j>=2&&same(hist[hist.length-2],WORDS[j-2])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
         if(best>=0){hit=best;jumped=true;const old=st.ptr;let low=best;const mm=[];
           for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m])){mm.push(best-m);low=Math.min(low,best-m)}}
-          if(best<old-2&&(prev.length+part.length)>=6){for(let k=low;k<old;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true}
+          if(best<old-2&&(prev.length+part.length)>=6){st.rw=true}
           mm.forEach(k=>reveal(st,k))}
       }
       if(hit<0&&part.length>=3&&st.ptr>0&&st.ptr<=LIM){
@@ -1280,7 +1284,7 @@ function apply(base,tokens,partial,nSoft,final){
         const cand=[];for(let vv=pv;vv>=Math.max(0,startV-1);vv--)cand.push(vv);
         for(const vv of cand){let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
           const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
-          if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
+          if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(WORDS[hit].h!==2)prog=true;
@@ -1295,7 +1299,7 @@ function apply(base,tokens,partial,nSoft,final){
         if(anchor){let q=pi-1,wi=hit-1;while(q>=0&&wi>=lo0){if(WORDS[wi].h===2){wi--;continue}if(same(parts[q].p,WORDS[wi])){reveal(st,wi);q--;wi--}else break}}
         if(join)skipNext=true;
         for(let k=0;k<span;k++)reveal(st,hit+k);
-        st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;hits++;
+        if((jumped||anchor)&&WORDS[hit].h!==2){for(let k=st.ptr;k<hit;k++)if(!st.rev[k]&&WORDS[k].h!==2){st.rev[k]=1;st.mis[k]=0}}st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;hits++;
       }else{pend=part;unm++}
       hist.push(part);
   }
@@ -1383,7 +1387,7 @@ function followScroll(lastW){
     const nt=Math.max(0,Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd-120)*0.35)));
     if(Math.abs(nt-scrollY)>2)smoothTo(nt,1100)}
 }
-function commit(){const t=text;text='';live=[];if(t){rawLog.push('(مؤقت) '+t);if(rawLog.length>40)rawLog.shift();LOGH=true;base=apply(base,t.split(/\s+/));LOGH=false;if(base.rw)hw=null}else base=copy(st)}
+function commit(){const t=text;text='';live=[];if(t){rawLog.push('(مؤقت) '+t);if(rawLog.length>40)rawLog.shift();LOGH=true;base=apply(base,t.split(/\s+/));LOGH=false;if(base.rw)hw=null;try{stallChk(t)}catch(x){}}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
 function killRec(){if(rec){const o=rec;rec=null;o.onresult=o.onend=o.onerror=o.onstart=o.onaudiostart=o.onspeechstart=null;try{o.abort()}catch(e){}}}
 setInterval(()=>{if(listening&&want&&Date.now()-lastAct>60000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
@@ -1391,7 +1395,7 @@ var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
- if(stN>=4&&now-stT>=8000&&base.ptr<WORDS.length&&WORDS[base.ptr].h!==2){var k=base.ptr;base.mis[k]=1;base.rev[k]=0;base.ptr=k+1;dg('stall-skip');stSig=base.ptr+':'+(base.hn||0)+':'+rv;stT=now;stN=0}}
+ if(stN>=4&&now-stT>=8000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){if(j>base.ptr){for(var k2=base.ptr;k2<j;k2++)if(!base.rev[k2]&&WORDS[k2].h!==2)base.mis[k2]=1}base.ptr=j;base.hn=0;jumped=true;break}}}if(!jumped){var k=base.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(k<LIM){base.mis[k]=1;base.rev[k]=0;base.ptr=k+1;base.hn=0}}dg('stall-skip');stSig='';stT=now;stN=0}}
 var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
@@ -2114,11 +2118,13 @@ var dk=$('dk');if(!dk)return;
 dk.onclick=function(e){e.stopPropagation();if($('thm'))close();else open(dk)};
 var s=null;try{s=localStorage.getItem(P+'_theme')}catch(e){}
 if(s&&document.documentElement.classList.contains('dark')&&(s==='black'||s==='warm'))apply(s,false);
-})();
+})();;R.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button.w'):null;if(!b)return;var i=+b.dataset.i;if(!listening||i!==base.ptr)return;base.hn=0;base.mis[i]=0;base.rev[i]=1;base.ptr=i+1;toast('تم تخطي الكلمة');render()});
 })();</script><script>(function(){
-window.__enterApp=function(m){document.body.classList.toggle('jz',m==='j');document.title=m==='j'?'تسميع المقدمة الجزرية':'تسميع تحفة الأطفال';var c=document.getElementById('chv');if(c)c.remove()};
+var cur=null;
+function applyApp(m){document.body.classList.toggle('jz',m==='j');document.title=m==='j'?'تسميع المقدمة الجزرية':'تسميع تحفة الأطفال';var c=document.getElementById('chv');if(c)c.remove()}
+window.__enterApp=function(m){cur=m;applyApp(m);try{history.pushState({tuhfaApp:m},'')}catch(e){}};
 var g=document.getElementById('spgo');var ok=false;
-function show(){var o=document.createElement('div');o.id='chv';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(10,40,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;font-family:inherit;direction:rtl';
+function show(){cur=null;var o=document.createElement('div');o.id='chv';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(10,40,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;font-family:inherit;direction:rtl';
 var t=document.createElement('div');t.textContent='اختر ما تريد تسميعه';t.style.cssText='color:#f1d98c;font-size:22px;font-weight:700;margin-bottom:8px';o.appendChild(t);
 function mk(txt,fn){var b=document.createElement('button');b.type='button';b.textContent=txt;b.style.cssText='width:min(88%,320px);padding:18px 12px;border-radius:22px;border:2px solid #d9ad45;background:linear-gradient(180deg,#fffaf0,#f6ecd4);color:#17604a;font:inherit;font-size:22px;font-weight:700;cursor:pointer';b.onclick=fn;o.appendChild(b)}
 mk('تحفة الأطفال',function(){window.__enterApp('t');if(!ok){ok=true;g.click()}});
@@ -2126,5 +2132,22 @@ mk('المقدمة الجزرية',function(){window.__enterApp('j');if(!ok){ok=
 document.body.appendChild(o)}
 g.addEventListener('click',function(e){if(ok)return;e.stopImmediatePropagation();e.preventDefault();if(!document.getElementById('chv'))show()},true);
 window.__pick=show;
+function closeTop(){
+var closed=false;
+document.querySelectorAll('#thm').forEach(function(o){o.remove();closed=true});
+if(closed)return true;
+var any=false;
+document.querySelectorAll('#lpm').forEach(function(o){if(!o.hidden){o.hidden=true;any=true}});
+if(any)return true;
+var gv=document.querySelector('#gvm.on');
+if(gv){var x=gv.querySelector('#gvx');if(x)x.click();else gv.classList.remove('on');return true}
+var R=document.getElementById(cur==='j'?'appj':'appt');
+if(R){var rv=R.querySelector('#rv');if(rv&&!rv.hidden){var bx=rv.querySelector('#rvx');if(bx)bx.click();else rv.hidden=true;return true}}
+return false}
+window.addEventListener('popstate',function(e){
+if(e.state&&e.state.tuhfaApp){cur=e.state.tuhfaApp;applyApp(cur);return}
+if(!cur)return;
+if(closeTop()){try{history.pushState({tuhfaApp:cur},'')}catch(e){}return}
+show()});
 if(/[?&]m=jaz/.test(location.search)){setTimeout(function(){window.__enterApp('j');ok=true;g.click()},400);var sp0=document.getElementById('splash');if(sp0)sp0.style.display='none'}
 })();</script><script src="/jazariyya/jaz_sharh.js"></script></body></html>
