@@ -1055,10 +1055,10 @@ function tailClear(){if(tailT){clearTimeout(tailT);tailT=0}}
 function tailArm(){tailClear();tailT=setTimeout(function(){tailT=0;try{if(!listening||!want)return;var s=tailFix(base);if(s){base=s;render()}}catch(e){}},1600)}
 
 ;
-(function(){var m=document.createElement('div');m.id='gvm';m.innerHTML='<video id="gv" controls playsinline preload="none"></video><div id="gvn"></div><button id="gvx" type="button">إغلاق ✕</button>';document.body.appendChild(m);var v=$('gv'),n=$('gvn');
+(function(){var m=document.createElement('div');m.id='gvm';m.innerHTML='<video id="gv" controls playsinline preload="none"></video><div id="gvn"></div><button id="gvx" type="button">إغلاق ✕</button>';document.body.appendChild(m);var v=m.querySelector('#gv'),n=m.querySelector('#gvn');
 $('gdo').onclick=function(){n.textContent='';v.src='2-tuhfa_guide_v8.mp4';m.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){})};
 function c(){try{v.pause()}catch(e){}v.removeAttribute('src');v.load();m.classList.remove('on')}
-$('gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();
+m.querySelector('#gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();
 ;
 (function(){var K='tuhfa_lastbk';
 if(typeof openWeak!=='function')return;var _o4=openWeak;
@@ -1983,10 +1983,10 @@ function tailClear(){if(tailT){clearTimeout(tailT);tailT=0}}
 function tailArm(){tailClear();tailT=setTimeout(function(){tailT=0;try{if(!listening||!want)return;var s=tailFix(base);if(s){base=s;render()}}catch(e){}},1600)}
 
 ;
-(function(){var m=document.createElement('div');m.id='gvm';m.innerHTML='<video id="gv" controls playsinline preload="none"></video><div id="gvn"></div><button id="gvx" type="button">إغلاق ✕</button>';document.body.appendChild(m);var v=$('gv'),n=$('gvn');
+(function(){var m=document.createElement('div');m.id='gvm';m.innerHTML='<video id="gv" controls playsinline preload="none"></video><div id="gvn"></div><button id="gvx" type="button">إغلاق ✕</button>';document.body.appendChild(m);var v=m.querySelector('#gv'),n=m.querySelector('#gvn');
 $('gdo').onclick=function(){n.textContent='';v.src='2-tuhfa_guide_v8.mp4';m.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){})};
 function c(){try{v.pause()}catch(e){}v.removeAttribute('src');v.load();m.classList.remove('on')}
-$('gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();
+m.querySelector('#gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();
 ;
 (function(){var K='jaz_lastbk';
 if(typeof openWeak!=='function')return;var _o4=openWeak;
