@@ -214,7 +214,7 @@ body.blank .w.nw{color:#00a9c9!important}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ فارس عنتر.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٨ · ٠١/١٢ · ٨:٣٠ ص</div></div>
+</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٨:٣٥ ص</div></div>
 <div id="appt"><div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -373,10 +373,10 @@ function apply(base,tokens,partial,nSoft,final){
       }
       let gapN=0,gapShort=true,gapFuzzy=false;if(hit>=0&&hit>st.ptr){
         for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;gapN++;if(WORDS[k].f.length>3)gapShort=false}
-        if(gapN>=2&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
+        if(gapN>=1&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
           for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;const wf=WORDS[k].f;let m=false;for(const hp of tail){if(hp&&lev(fold(hp),wf)<=Math.max(1,Math.floor(wf.length*0.5))){m=true;break}}if(!m){gapFuzzy=false;break}}}
       }
-      const forgiven=gapN<=1||(gapN<=2&&gapShort&&!force)||(gapN<=3&&gapFuzzy&&!force);
+      const forgiven=gapN<=3&&gapFuzzy&&!force;
       if(hit>=0&&hit>st.ptr&&gapN>0&&!forgiven){
         // strict recall: he skipped real words. Hold at the last correct word: reveal nothing, skip nothing; he recalls them himself.
         if(!soft)st.hold=true;pend=part;unm++;hist.push(part);continue;
@@ -395,7 +395,7 @@ function apply(base,tokens,partial,nSoft,final){
       }else{pend=part;unm++}
       hist.push(part);
   }
-  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k])st.hold=true}
+  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){let back=true;const tp2=parts.slice(parts.length-unm);for(let q=0;q<tp2.length&&q<3;q++){const f2=fold(tp2[q].p);let m2=false;for(let j=Math.max(0,st.ptr-14);j<st.ptr;j++){if(WORDS[j].h!==2&&st.rev[j]&&lev(f2,WORDS[j].f)<=Math.max(1,Math.floor(WORDS[j].f.length*0.5))){m2=true;break}}if(!m2){back=false;break}}if(!back)st.hold=true}}
   if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.hold=true;break}}st.ptr=k+1;if(w.h!==2)n--}}
   return st;
 }
@@ -488,7 +488,7 @@ var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
- if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2||j<=base.ptr)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){var gN=0,gS=true;for(var k2=base.ptr;k2<j;k2++){if(base.rev[k2]||WORDS[k2].h===2)continue;gN++;if(WORDS[k2].f.length>3)gS=false}if(gN<=1||(gN<=2&&gS)){for(var k3=base.ptr;k3<j;k3++)if(!base.rev[k3]&&WORDS[k3].h!==2){base.rev[k3]=1;base.mis[k3]=0}base.ptr=j;base.hn=0}else{base.hold=true}jumped=true;break}}}if(!jumped)base.hold=true;dg('stall-hold');stSig='';stT=now;stN=0}}
+ if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2||j<=base.ptr)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){var gN=0,gS=true;for(var k2=base.ptr;k2<j;k2++){if(base.rev[k2]||WORDS[k2].h===2)continue;gN++;if(WORDS[k2].f.length>3)gS=false}if(gN===0){for(var k3=base.ptr;k3<j;k3++)if(!base.rev[k3]&&WORDS[k3].h!==2){base.rev[k3]=1;base.mis[k3]=0}base.ptr=j;base.hn=0}else{base.hold=true}jumped=true;break}}}if(!jumped)base.hold=true;dg('stall-hold');stSig='';stT=now;stN=0}}
 var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
@@ -1309,10 +1309,10 @@ function apply(base,tokens,partial,nSoft,final){
       }
       let gapN=0,gapShort=true,gapFuzzy=false;if(hit>=0&&hit>st.ptr){
         for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;gapN++;if(WORDS[k].f.length>3)gapShort=false}
-        if(gapN>=2&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
+        if(gapN>=1&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
           for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;const wf=WORDS[k].f;let m=false;for(const hp of tail){if(hp&&lev(fold(hp),wf)<=Math.max(1,Math.floor(wf.length*0.5))){m=true;break}}if(!m){gapFuzzy=false;break}}}
       }
-      const forgiven=gapN<=1||(gapN<=2&&gapShort&&!force)||(gapN<=3&&gapFuzzy&&!force);
+      const forgiven=gapN<=3&&gapFuzzy&&!force;
       if(hit>=0&&hit>st.ptr&&gapN>0&&!forgiven){
         // strict recall: he skipped real words. Hold at the last correct word: reveal nothing, skip nothing; he recalls them himself.
         if(!soft)st.hold=true;pend=part;unm++;hist.push(part);continue;
@@ -1331,7 +1331,7 @@ function apply(base,tokens,partial,nSoft,final){
       }else{pend=part;unm++}
       hist.push(part);
   }
-  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k])st.hold=true}
+  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){let back=true;const tp2=parts.slice(parts.length-unm);for(let q=0;q<tp2.length&&q<3;q++){const f2=fold(tp2[q].p);let m2=false;for(let j=Math.max(0,st.ptr-14);j<st.ptr;j++){if(WORDS[j].h!==2&&st.rev[j]&&lev(f2,WORDS[j].f)<=Math.max(1,Math.floor(WORDS[j].f.length*0.5))){m2=true;break}}if(!m2){back=false;break}}if(!back)st.hold=true}}
   if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.hold=true;break}}st.ptr=k+1;if(w.h!==2)n--}}
   return st;
 }
@@ -1424,7 +1424,7 @@ var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
- if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2||j<=base.ptr)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){var gN=0,gS=true;for(var k2=base.ptr;k2<j;k2++){if(base.rev[k2]||WORDS[k2].h===2)continue;gN++;if(WORDS[k2].f.length>3)gS=false}if(gN<=1||(gN<=2&&gS)){for(var k3=base.ptr;k3<j;k3++)if(!base.rev[k3]&&WORDS[k3].h!==2){base.rev[k3]=1;base.mis[k3]=0}base.ptr=j;base.hn=0}else{base.hold=true}jumped=true;break}}}if(!jumped)base.hold=true;dg('stall-hold');stSig='';stT=now;stN=0}}
+ if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2||j<=base.ptr)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){var gN=0,gS=true;for(var k2=base.ptr;k2<j;k2++){if(base.rev[k2]||WORDS[k2].h===2)continue;gN++;if(WORDS[k2].f.length>3)gS=false}if(gN===0){for(var k3=base.ptr;k3<j;k3++)if(!base.rev[k3]&&WORDS[k3].h!==2){base.rev[k3]=1;base.mis[k3]=0}base.ptr=j;base.hn=0}else{base.hold=true}jumped=true;break}}}if(!jumped)base.hold=true;dg('stall-hold');stSig='';stT=now;stN=0}}
 var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
