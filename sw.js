@@ -1,8 +1,8 @@
-const C='tuhfa-v99m-stg';
+const C='tuhfa-v99m2-stg';
 const CORE=['/tuhfa-staging/','/tuhfa-staging/index.html','/tuhfa-staging/tashkeel.html','/tuhfa-staging/manifest.webmanifest','/tuhfa-staging/3-kids-192.png','/tuhfa-staging/4-kids-512.png'];
 const MEDIA=['/tuhfa-staging/audio/1-sheikh.m4a','/tuhfa-staging/2-tuhfa_guide_v8.mp4'].concat(Array.from({length:61},(_,i)=>'/tuhfa-staging/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})))))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(f=>c.add(new Request(f,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==C&&k!=='tuhfa-v96').map(k=>caches.delete(k)));await self.clients.claim();try{const c=await caches.open(C);for(const f of MEDIA){try{if(!(await c.match(f)))await c.add(new Request(f,{cache:'reload'}))}catch(_){}}}catch(_){}})())});
 self.addEventListener('fetch',e=>{
   const rq=e.request;if(rq.method!=='GET')return;const u=new URL(rq.url);if(!OK(u))return;if(u.pathname==='/tuhfa-staging/sw.js')return;
@@ -23,7 +23,12 @@ self.addEventListener('fetch',e=>{
     const m=await c.match(rq,{ignoreSearch:true})||await c.match('/tuhfa-staging/index.html');
     const net=fetch(rq,{cache:'no-cache'}).then(r=>{if(r&&r.ok){const cp=r.clone();c.put(rq,cp).catch(()=>{})}return r}).catch(()=>null);
     if(m){e.waitUntil(net);return m}
-    const r=await net;if(r)return r;
+    const tmo=new Promise(res=>setTimeout(()=>res('t'),3500));
+    let r=await Promise.race([net,tmo]);
+    if(r&&r!=='t')return r;
+    const any=await caches.match(rq,{ignoreSearch:true})||await caches.match('/tuhfa-staging/index.html');
+    if(any)return any;
+    r=await net;if(r)return r;
     return fetch(rq);
   })());return}
   const net=fetch(rq).then(r=>{if(r&&(r.ok||r.type==='opaque')){const cp=r.clone();caches.open(C).then(c=>c.put(rq,cp)).catch(()=>{})}return r});
