@@ -214,7 +214,7 @@ body.blank .w.nw{color:#00a9c9!important}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ فارس عنتر.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٨:٤٥ ص</div></div>
+</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٨:٥٥ ص</div></div>
 <div id="appt"><div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -411,7 +411,7 @@ function scrollStart(){setTimeout(()=>{const e=built[startV-1];if(startV>1&&e)e.
 function goVerse(v){if(listening)return;sel.value=v+1;if(endV<v+1){endV=VERSES.length;sel2.value=endV}rng()}
 function setLim(){LIM=VS[endV]??WORDS.length}
 function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[]}
-let st=base;let holdBuzzed=false;
+let st=base;let holdBuzzed=false,holdSince=0;
 let hw=null;
 function compute(){const ty=typedTokens();LOGH=true;const s=apply(base,[...live,...ty],!ty.length&&listening,live.length);LOGH=false;
   if(s.rw)hw=null;
@@ -449,7 +449,7 @@ function render(){
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة';try{xr(rc)}catch(e){}
   {const lv=built[hideOn?endV-1:VERSES.length-1];const sh=!!lv&&!lv.classList.contains('vh');if($('endline').hidden===sh)$('endline').hidden=!sh}
-  if(st.hold&&!holdBuzzed){holdBuzzed=true;vib([70,60,70]);try{beep()}catch(x){}toast('في جزء ناقص — ارجع وقوله من حفظك')}if(!st.hold)holdBuzzed=false;
+  if(st.hold){if(!holdSince)holdSince=Date.now();if(!holdBuzzed)setTimeout(function(){if(st.hold&&!holdBuzzed){holdBuzzed=true;vib([70,60,70]);try{beep()}catch(x){}toast('في جزء ناقص — ارجع وقوله من حفظك')}},1500)}else{holdSince=0;holdBuzzed=false}
   followScroll(lastW);moveHL();
   if(listening&&!finishing&&st.ptr>=LIM){finishing=true;setTimeout(()=>stop(true),500)}
   if(peekV>=0&&cur!==peekV)peekSet(-1);
@@ -1347,7 +1347,7 @@ function scrollStart(){setTimeout(()=>{const e=built[startV-1];if(startV>1&&e)e.
 function goVerse(v){if(listening)return;sel.value=v+1;if(endV<v+1){endV=VERSES.length;sel2.value=endV}rng()}
 function setLim(){LIM=VS[endV]??WORDS.length}
 function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[]}
-let st=base;let holdBuzzed=false;
+let st=base;let holdBuzzed=false,holdSince=0;
 let hw=null;
 function compute(){const ty=typedTokens();LOGH=true;const s=apply(base,[...live,...ty],!ty.length&&listening,live.length);LOGH=false;
   if(s.rw)hw=null;
@@ -1385,7 +1385,7 @@ function render(){
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة';try{xr(rc)}catch(e){}
   {const lv=built[hideOn?endV-1:VERSES.length-1];const sh=!!lv&&!lv.classList.contains('vh');if($('endline').hidden===sh)$('endline').hidden=!sh}
-  if(st.hold&&!holdBuzzed){holdBuzzed=true;vib([70,60,70]);try{beep()}catch(x){}toast('في جزء ناقص — ارجع وقوله من حفظك')}if(!st.hold)holdBuzzed=false;
+  if(st.hold){if(!holdSince)holdSince=Date.now();if(!holdBuzzed)setTimeout(function(){if(st.hold&&!holdBuzzed){holdBuzzed=true;vib([70,60,70]);try{beep()}catch(x){}toast('في جزء ناقص — ارجع وقوله من حفظك')}},1500)}else{holdSince=0;holdBuzzed=false}
   followScroll(lastW);moveHL();
   if(listening&&!finishing&&st.ptr>=LIM){finishing=true;setTimeout(()=>stop(true),500)}
   if(peekV>=0&&cur!==peekV)peekSet(-1);
