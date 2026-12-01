@@ -214,7 +214,7 @@ body.blank .w.nw{color:#00a9c9!important}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ فارس عنتر.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٨:٥٠ ص</div></div>
+</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٩:٠٠ ص</div></div>
 <div id="appt"><div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -376,7 +376,7 @@ function apply(base,tokens,partial,nSoft,final){
         if(gapN>=1&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
           for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;const wf=WORDS[k].f;let m=false;for(const hp of tail){if(hp&&lev(fold(hp),wf)<=Math.max(1,Math.floor(wf.length*0.5))){m=true;break}}if(!m){gapFuzzy=false;break}}}
       }
-      const forgiven=gapN<=3&&gapFuzzy&&!force;
+      const forgiven=base.hold&&gapN<=3&&gapFuzzy&&!force; /* forgive only while recovering from a hold (he is re-saying the words now): first-time omissions must hold, never silently pass */
       if(hit>=0&&hit>st.ptr&&gapN>0&&!forgiven){
         // strict recall: he skipped real words. Hold at the last correct word: reveal nothing, skip nothing; he recalls them himself.
         if(!soft)st.hold=true;pend=part;unm++;hist.push(part);continue;
@@ -1091,6 +1091,7 @@ openListen=function(){
 // the verse is closed: those words are marked as missed (never shown as correct) and the page moves on.
 var tailT=0;
 function tailFix(b){
+ if(b.hold)return null; // strict recall: while a hold is waiting for him to supply the missing word, never auto-pass the verse tail
  var k0=b.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>=LIM)return null;
  var v=WORDS[k0].v,lo=VS[v],hi=Math.min(VS[v+1]===undefined?WORDS.length:VS[v+1],LIM),idx=[],i;
  for(i=lo;i<hi;i++)if(WORDS[i].h!==2)idx.push(i);
@@ -1312,7 +1313,7 @@ function apply(base,tokens,partial,nSoft,final){
         if(gapN>=1&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
           for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;const wf=WORDS[k].f;let m=false;for(const hp of tail){if(hp&&lev(fold(hp),wf)<=Math.max(1,Math.floor(wf.length*0.5))){m=true;break}}if(!m){gapFuzzy=false;break}}}
       }
-      const forgiven=gapN<=3&&gapFuzzy&&!force;
+      const forgiven=base.hold&&gapN<=3&&gapFuzzy&&!force; /* forgive only while recovering from a hold (he is re-saying the words now): first-time omissions must hold, never silently pass */
       if(hit>=0&&hit>st.ptr&&gapN>0&&!forgiven){
         // strict recall: he skipped real words. Hold at the last correct word: reveal nothing, skip nothing; he recalls them himself.
         if(!soft)st.hold=true;pend=part;unm++;hist.push(part);continue;
@@ -2030,6 +2031,7 @@ openListen=function(){
 // the verse is closed: those words are marked as missed (never shown as correct) and the page moves on.
 var tailT=0;
 function tailFix(b){
+ if(b.hold)return null; // strict recall: while a hold is waiting for him to supply the missing word, never auto-pass the verse tail
  var k0=b.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>=LIM)return null;
  var v=WORDS[k0].v,lo=VS[v],hi=Math.min(VS[v+1]===undefined?WORDS.length:VS[v+1],LIM),idx=[],i;
  for(i=lo;i<hi;i++)if(WORDS[i].h!==2)idx.push(i);
