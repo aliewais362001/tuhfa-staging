@@ -1,4 +1,4 @@
-const C='tuhfa-v99m10h-stg';
+const C='tuhfa-v99m10i-stg';
 const CORE=['/tuhfa-staging/','/tuhfa-staging/index.html','/tuhfa-staging/tashkeel.html','/tuhfa-staging/manifest.webmanifest','/tuhfa-staging/3-kids-192.png','/tuhfa-staging/4-kids-512.png'];
 const MEDIA=['/tuhfa-staging/audio/1-sheikh.m4a','/tuhfa-staging/2-tuhfa_guide_v8.mp4'].concat(Array.from({length:61},(_,i)=>'/tuhfa-staging/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
